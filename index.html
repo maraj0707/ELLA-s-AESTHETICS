@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ella's Aesthetics | Advanced Skin Care Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent: #D4D4D4;
+    --accent-bright: #FFFFFF;
+    --dark: #1A1A1A;
+    --mid: #222222;
+    --soft: #2C2C2C;
+    --card: #242424;
+    --white: #FFFFFF;
+    --grey: #777777;
+    --grey-light: #AAAAAA;
+    --border: rgba(255,255,255,0.1);
+    --border-hover: rgba(255,255,255,0.3);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 60px;
+    background: rgba(26,26,26,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s ease;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; letter-spacing: 4px;
+    color: var(--white); text-transform: uppercase;
+  }
+  .nav-logo span {
+    display: block; font-size: 9px; letter-spacing: 8px;
+    color: var(--grey-light); font-weight: 300; margin-top: 2px;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--white); text-decoration: none; font-size: 10px;
+    letter-spacing: 2px; text-transform: uppercase; opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--white); color: var(--dark);
+    padding: 10px 28px; border: none; cursor: pointer;
+    font-family: 'Montserrat', sans-serif; font-size: 10px;
+    letter-spacing: 3px; text-transform: uppercase; font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  .nav-cta:hover { background: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; height: 100vh; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #hero-video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.5;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(26,26,26,0.55) 0%, rgba(26,26,26,0.25) 50%, rgba(26,26,26,0.8) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2; text-align: center;
+    max-width: 820px; padding: 0 30px;
+  }
+  .hero-eyebrow {
+    font-size: 10px; letter-spacing: 6px; text-transform: uppercase;
+    color: var(--grey-light); margin-bottom: 22px;
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(54px, 9vw, 100px); font-weight: 300; line-height: 1.0;
+    letter-spacing: 2px; margin-bottom: 16px;
+    opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-title em { font-style: italic; color: rgba(255,255,255,0.75); }
+  .hero-sub {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: rgba(255,255,255,0.45); margin-bottom: 44px;
+    opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 14px; justify-content: center;
+    opacity: 0; animation: fadeUp 0.8s 0.9s forwards;
+  }
+  .btn-primary {
+    background: var(--white); color: var(--dark);
+    padding: 16px 40px; border: none; cursor: pointer;
+    font-family: 'Montserrat', sans-serif; font-size: 10px;
+    letter-spacing: 3px; text-transform: uppercase; font-weight: 700;
+    transition: all 0.3s ease;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 16px 40px; border: 1px solid rgba(255,255,255,0.35); cursor: pointer;
+    font-family: 'Montserrat', sans-serif; font-size: 10px;
+    letter-spacing: 3px; text-transform: uppercase;
+    transition: all 0.3s ease; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.8); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    opacity: 0; animation: fadeUp 0.8s 1.2s forwards;
+  }
+  .hero-scroll span { font-size: 8px; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+  .scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ── LOCATIONS STRIP ── */
+  .locations-strip {
+    background: var(--soft); padding: 14px;
+    display: flex; justify-content: center; gap: 60px; align-items: center;
+    flex-wrap: wrap; border-bottom: 1px solid var(--border);
+  }
+  .locations-strip span {
+    font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--grey-light); font-weight: 500;
+  }
+  .locations-strip span::before { content: "📍 "; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 60px; }
+  .section-eyebrow {
+    font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--grey); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 64px); font-weight: 300;
+    line-height: 1.1; margin-bottom: 20px;
+  }
+  .section-line {
+    width: 40px; height: 1px; background: rgba(255,255,255,0.3); margin-bottom: 40px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    background: var(--dark);
+  }
+  .about-text p {
+    color: rgba(255,255,255,0.5); font-size: 14px; line-height: 1.9;
+    margin-bottom: 20px;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 50px;
+  }
+  .stat {
+    background: var(--mid); padding: 28px 24px;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .stat:hover { border-color: var(--border-hover); background: var(--soft); }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 300;
+    color: var(--white); line-height: 1;
+  }
+  .stat-label {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--grey); margin-top: 8px;
+  }
+  .about-image-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .about-img-box {
+    aspect-ratio: 3/4; overflow: hidden; position: relative;
+    border: 1px solid var(--border);
+  }
+  .about-img-box:first-child { margin-top: 40px; }
+  .about-img-box img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: transform 0.5s ease; }
+  .about-img-box:hover img { transform: scale(1.04); }
+
+  /* ── SERVICES ── */
+  #services { background: var(--mid); }
+  .services-header { text-align: center; margin-bottom: 60px; }
+  .services-header .section-line { margin: 0 auto 40px; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2px;
+  }
+  .service-card {
+    background: var(--card); padding: 50px 38px; position: relative; overflow: hidden;
+    cursor: pointer; transition: background 0.3s ease;
+    border: 1px solid transparent;
+  }
+  .service-card:hover { background: var(--soft); border-color: var(--border); }
+  .service-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: scaleX(0); transition: transform 0.4s ease;
+  }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 80px; font-weight: 300;
+    color: rgba(255,255,255,0.05); position: absolute; top: 16px; right: 20px;
+    line-height: 1; user-select: none;
+  }
+  .service-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,0.3); margin-bottom: 24px;
+    transition: background 0.3s;
+  }
+  .service-card:hover .service-dot { background: var(--white); }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400;
+    margin-bottom: 14px; letter-spacing: 0.5px;
+  }
+  .service-desc {
+    font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.9; margin-bottom: 28px;
+  }
+  .service-price {
+    font-size: 10px; letter-spacing: 2px; color: var(--grey-light); text-transform: uppercase;
+  }
+  .service-price s { color: rgba(255,255,255,0.25); margin-right: 8px; }
+  .service-tag {
+    display: inline-block; margin-top: 10px;
+    border: 1px solid var(--border);
+    color: var(--grey-light); font-size: 8px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 4px 12px;
+  }
+
+  /* ── BEFORE AFTER ── */
+  #results { background: var(--dark); }
+  .results-header { text-align: center; margin-bottom: 60px; }
+  .results-header .section-line { margin: 0 auto 40px; }
+  .ba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .ba-card {}
+  .ba-images { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .ba-img {
+    aspect-ratio: 3/4; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .ba-img img { width: 100%; height: 100%; object-fit: cover; }
+  .ba-label {
+    display: flex; justify-content: space-between; padding: 10px 0 6px;
+  }
+  .ba-label span { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--grey); }
+  .ba-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400;
+    margin: 4px 0 4px; letter-spacing: 0.5px;
+  }
+  .ba-sub { font-size: 10px; color: var(--grey-light); letter-spacing: 2px; text-transform: uppercase; }
+
+  /* ── OFFER BANNER ── */
+  #offer {
+    background: var(--soft); padding: 80px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 30px;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .offer-pct {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(80px, 12vw, 140px); font-weight: 300;
+    color: var(--white); line-height: 1;
+  }
+  .offer-pct sup { font-size: 0.3em; vertical-align: top; margin-top: 20px; display: inline-block; color: var(--grey-light); }
+  .offer-label {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--grey); margin-top: 6px;
+  }
+  .offer-title {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 3.5vw, 44px);
+    font-weight: 300; color: var(--white); max-width: 380px; line-height: 1.25;
+  }
+  .offer-cta {
+    background: var(--white); color: var(--dark);
+    padding: 18px 46px; border: none; cursor: pointer;
+    font-family: 'Montserrat', sans-serif; font-size: 10px;
+    letter-spacing: 3px; text-transform: uppercase; font-weight: 700;
+    transition: all 0.3s ease;
+  }
+  .offer-cta:hover { background: var(--accent); transform: translateY(-2px); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--mid); }
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .contact-item { margin-bottom: 34px; border-left: 1px solid var(--border); padding-left: 20px; }
+  .contact-item-label {
+    font-size: 8px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--grey); margin-bottom: 8px;
+  }
+  .contact-item-val { font-size: 15px; color: var(--white); }
+  .contact-item-val a { color: var(--white); text-decoration: none; opacity: 0.8; }
+  .contact-item-val a:hover { opacity: 1; }
+  .contact-hours { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+  .contact-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-input {
+    background: var(--dark); border: 1px solid var(--border);
+    color: var(--white); padding: 15px 18px;
+    font-family: 'Montserrat', sans-serif; font-size: 12px;
+    outline: none; transition: border-color 0.3s; width: 100%;
+  }
+  .form-input::placeholder { color: rgba(255,255,255,0.25); }
+  .form-input:focus { border-color: rgba(255,255,255,0.4); }
+  .form-select {
+    background: var(--dark); border: 1px solid var(--border);
+    color: rgba(255,255,255,0.4); padding: 15px 18px;
+    font-family: 'Montserrat', sans-serif; font-size: 12px;
+    outline: none; transition: border-color 0.3s; width: 100%;
+    appearance: none; cursor: pointer;
+  }
+  .form-select:focus { border-color: rgba(255,255,255,0.4); color: var(--white); }
+  textarea.form-input { resize: none; }
+  .form-submit {
+    background: var(--white); color: var(--dark);
+    padding: 16px 38px; border: none; cursor: pointer;
+    font-family: 'Montserrat', sans-serif; font-size: 10px;
+    letter-spacing: 3px; text-transform: uppercase; font-weight: 700;
+    transition: all 0.3s ease; align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--accent); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111111; padding: 36px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 18px;
+    font-weight: 600; letter-spacing: 4px; text-transform: uppercase;
+  }
+  .footer-logo span { display: block; font-size: 8px; letter-spacing: 7px; color: var(--grey); font-weight: 300; }
+  .footer-copy { font-size: 10px; color: var(--grey); letter-spacing: 1px; }
+  .footer-social { display: flex; gap: 24px; }
+  .footer-social a {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--grey); text-decoration: none; transition: color 0.2s;
+  }
+  .footer-social a:hover { color: var(--white); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.2; }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── MOBILE ── */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+  .hamburger span { display: block; width: 24px; height: 1px; background: var(--white); transition: all 0.3s; }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 30px; right: 30px; z-index: 999;
+    display: flex; align-items: center; gap: 10px;
+    background: #25D366; color: white;
+    padding: 14px 20px 14px 16px;
+    border-radius: 50px; text-decoration: none;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.35);
+    transition: all 0.3s ease;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    overflow: hidden;
+  }
+  .wa-float:hover { background: #20b858; transform: translateY(-3px); box-shadow: 0 8px 30px rgba(37,211,102,0.45); }
+  .wa-float svg { flex-shrink: 0; }
+  .wa-label { white-space: nowrap; }
+  .wa-pulse {
+    position: absolute; inset: 0; border-radius: 50px;
+    background: rgba(37,211,102,0.4);
+    animation: waPulse 2.5s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes waPulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    70% { transform: scale(1.15); opacity: 0; }
+    100% { transform: scale(1.15); opacity: 0; }
+  }
+
+  @media (max-width: 900px) {
+    .wa-label { display: none; }
+    .wa-float { padding: 14px; border-radius: 50%; bottom: 20px; right: 20px; }
+    nav { padding: 18px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 70px 24px; }
+    #about { grid-template-columns: 1fr; gap: 40px; }
+    .about-img-box:first-child { margin-top: 0; }
+    #offer { padding: 60px 24px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+    .locations-strip { gap: 20px; padding: 12px 24px; }
+    .hero-btns { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Ella's<span>Aesthetics</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Now</button>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO with uploaded video -->
+<section id="hero">
+  <video id="hero-video" autoplay muted loop playsinline>
+    <source src="./clinic-hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Advanced Aesthetic &amp; Skin Care</p>
+    <h1 class="hero-title">Reveal Your<br><em>Finest Self</em></h1>
+    <p class="hero-sub">Multan &nbsp;·&nbsp; Karachi &nbsp;·&nbsp; Bahawalpur</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Free Consultation</button>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<div class="locations-strip">
+  <span>Chungi No 6, Bosan Road, Multan</span>
+  <span>Karachi</span>
+  <span>Bahawalpur</span>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text">
+    <p class="section-eyebrow reveal">Who We Are</p>
+    <h2 class="section-title reveal reveal-delay-1">Where Science<br>Meets Beauty</h2>
+    <div class="section-line reveal reveal-delay-2"></div>
+    <p class="reveal reveal-delay-2">Ella's Aesthetics is Pakistan's leading destination for advanced skin and aesthetic care. Our clinics across Multan, Karachi, and Bahawalpur are equipped with medical-grade technology and run by certified aesthetic professionals.</p>
+    <p class="reveal reveal-delay-3">Every treatment is personalised to your skin — because real, lasting results come from precision, not guesswork. We offer free consultations so you can begin your journey with complete confidence.</p>
+    <div class="about-stats">
+      <div class="stat reveal reveal-delay-1">
+        <div class="stat-num">11K+</div>
+        <div class="stat-label">Satisfied Clients</div>
+      </div>
+      <div class="stat reveal reveal-delay-2">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Clinic Locations</div>
+      </div>
+      <div class="stat reveal reveal-delay-3">
+        <div class="stat-num">280+</div>
+        <div class="stat-label">Treatments Offered</div>
+      </div>
+      <div class="stat reveal reveal-delay-4">
+        <div class="stat-num">Free</div>
+        <div class="stat-label">Consultation</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-image-grid reveal reveal-delay-2">
+    <div class="about-img-box">
+      <img src="./ellas_vampire_facial.png" alt="Vampire Facial">
+    </div>
+    <div class="about-img-box">
+      <img src="./ellas_mole_removal.png" alt="Mole Removal">
+    </div>
+    <div class="about-img-box">
+      <img src="./ellas_laser.png" alt="Laser Hair Removal">
+    </div>
+    <div class="about-img-box">
+      <img src="./ellas_hair_prp.png" alt="Hair PRP">
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <p class="section-eyebrow reveal">What We Offer</p>
+    <h2 class="section-title reveal reveal-delay-1">Our Treatments</h2>
+    <div class="section-line reveal reveal-delay-2"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-dot"></div>
+      <h3 class="service-name">Laser Hair Removal</h3>
+      <p class="service-desc">Permanent hair reduction using advanced laser technology. Safe for all skin types with long-lasting results across full body areas.</p>
+      <div class="service-price">From Rs. 2,000</div>
+      <div class="service-tag">80% OFF Available</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">02</div>
+      <div class="service-dot"></div>
+      <h3 class="service-name">Botox Treatment</h3>
+      <p class="service-desc">Clinically precise injections to smooth fine lines and wrinkles, restoring a naturally youthful appearance with zero surgery.</p>
+      <div class="service-price">Free Consultation</div>
+      <div class="service-tag">Book Session</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">03</div>
+      <div class="service-dot"></div>
+      <h3 class="service-name">HydraFacial</h3>
+      <p class="service-desc">Deep cleansing, exfoliation, extraction, and hydration in one treatment. Instant visible glow with absolutely zero downtime.</p>
+      <div class="service-price">Free Consultation</div>
+      <div class="service-tag">Most Popular</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <div class="service-dot"></div>
+      <h3 class="service-name">Hair PRP Therapy</h3>
+      <p class="service-desc">Platelet-rich plasma injected into the scalp to reduce hair fall, promote new growth, and improve thickness and density.</p>
+      <div class="service-price"><s>Rs. 8,000</s> &nbsp;Rs. 3,500</div>
+      <div class="service-tag">Save 56%</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">05</div>
+      <div class="service-dot"></div>
+      <h3 class="service-name">Vampire Facial</h3>
+      <p class="service-desc">PRP micro-needling that triggers collagen production for firmer, radiant, and ageless-looking skin. The secret to turning back time.</p>
+      <div class="service-price">Book Now</div>
+      <div class="service-tag">Ageless Skin</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">06</div>
+      <div class="service-dot"></div>
+      <h3 class="service-name">Mole Removal</h3>
+      <p class="service-desc">Safe and precise removal of unwanted moles with minimal recovery. Performed by certified skin specialists in a clinical setting.</p>
+      <div class="service-price">Rs. 2,000 Only</div>
+      <div class="service-tag">Free Consultation</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="results-header">
+    <p class="section-eyebrow reveal">Real Clients. Real Results.</p>
+    <h2 class="section-title reveal reveal-delay-1">Before &amp; After</h2>
+    <div class="section-line reveal reveal-delay-2"></div>
+  </div>
+  <div class="ba-grid">
+    <div class="ba-card reveal">
+      <div class="ba-images">
+        <div class="ba-img"><img src="./ellas_botox.png" alt="Botox before after"></div>
+        <div class="ba-img"><img src="./ellas_botox.png" alt="Botox after"></div>
+      </div>
+      <div class="ba-label"><span>Before</span><span>After</span></div>
+      <h3 class="ba-title">Botox Treatment</h3>
+      <p class="ba-sub">Forehead Wrinkles</p>
+    </div>
+    <div class="ba-card reveal reveal-delay-1">
+      <div class="ba-images">
+        <div class="ba-img"><img src="./ellas_hydrafacial.png" alt="HydraFacial before"></div>
+        <div class="ba-img"><img src="./ellas_hydrafacial.png" alt="HydraFacial after"></div>
+      </div>
+      <div class="ba-label"><span>Before</span><span>After</span></div>
+      <h3 class="ba-title">HydraFacial</h3>
+      <p class="ba-sub">Pore Cleansing &amp; Glow</p>
+    </div>
+    <div class="ba-card reveal reveal-delay-2">
+      <div class="ba-images">
+        <div class="ba-img"><img src="./ellas_hair_prp.png" alt="Hair PRP before"></div>
+        <div class="ba-img"><img src="./ellas_hair_prp.png" alt="Hair PRP after"></div>
+      </div>
+      <div class="ba-label"><span>Before</span><span>After</span></div>
+      <h3 class="ba-title">Hair PRP</h3>
+      <p class="ba-sub">Hair Density &amp; Growth</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER BANNER -->
+<section id="offer">
+  <div class="reveal">
+    <div class="offer-pct"><sup>%</sup>80 OFF</div>
+    <p class="offer-label">Permanent Laser Hair Removal — Limited Slots</p>
+  </div>
+  <div class="reveal reveal-delay-1">
+    <h2 class="offer-title">Get Your Free Consultation Today. No Commitment.</h2>
+  </div>
+  <button class="offer-cta reveal reveal-delay-2" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Your Slot →</button>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <p class="section-eyebrow reveal">Get In Touch</p>
+      <h2 class="section-title reveal reveal-delay-1">Book Your<br>Session</h2>
+      <div class="section-line reveal reveal-delay-2"></div>
+      <div class="contact-info">
+        <div class="contact-item reveal reveal-delay-2">
+          <div class="contact-item-label">Phone</div>
+          <div class="contact-item-val"><a href="tel:03000557102">0300-0557102</a></div>
+        </div>
+        <div class="contact-item reveal reveal-delay-3">
+          <div class="contact-item-label">Multan Clinic</div>
+          <div class="contact-item-val">Chungi No 6, Bosan Road, Multan</div>
+          <div class="contact-hours">11:00 AM – 10:00 PM, Daily</div>
+        </div>
+        <div class="contact-item reveal reveal-delay-3">
+          <div class="contact-item-label">Also Available In</div>
+          <div class="contact-item-val">Karachi &nbsp;·&nbsp; Bahawalpur</div>
+        </div>
+        <div class="contact-item reveal reveal-delay-4">
+          <div class="contact-item-label">Instagram</div>
+          <div class="contact-item-val"><a href="https://www.instagram.com/ellas_aesthetics_pakistan/" target="_blank">@ellas_aesthetics_pakistan</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal reveal-delay-2">
+      <div class="form-row">
+        <input type="text" class="form-input" placeholder="Your Name">
+        <input type="tel" class="form-input" placeholder="Phone Number">
+      </div>
+      <select class="form-select">
+        <option value="" disabled selected>Select Treatment</option>
+        <option>Laser Hair Removal</option>
+        <option>Botox Treatment</option>
+        <option>HydraFacial</option>
+        <option>Hair PRP Therapy</option>
+        <option>Vampire Facial</option>
+        <option>Mole Removal</option>
+        <option>Free Consultation</option>
+      </select>
+      <select class="form-select">
+        <option value="" disabled selected>Select Location</option>
+        <option>Multan</option>
+        <option>Karachi</option>
+        <option>Bahawalpur</option>
+      </select>
+      <textarea class="form-input" rows="4" placeholder="Any concerns or questions?"></textarea>
+      <button class="form-submit">Send Request →</button>
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/923000557102?text=Hi%20Ella's%20Aesthetics!%20I'd%20like%20to%20book%20an%20appointment." 
+   target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
+  <span class="wa-pulse"></span>
+  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.532 5.862L.057 23.428a.5.5 0 0 0 .609.61l5.693-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.882a9.87 9.87 0 0 1-5.031-1.374l-.36-.214-3.733.97.995-3.63-.235-.374A9.869 9.869 0 0 1 2.118 12C2.118 6.534 6.534 2.118 12 2.118S21.882 6.534 21.882 12 17.466 21.882 12 21.882z"/>
+  </svg>
+  <span class="wa-label">Book Appointment</span>
+</a>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ella's<span>Aesthetics</span></div>
+  <p class="footer-copy">© 2025 Ella's Aesthetics. All rights reserved.</p>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/ellas_aesthetics_pakistan/" target="_blank">Instagram</a>
+    <a href="https://www.facebook.com/581550661701900" target="_blank">Facebook</a>
+    <a href="tel:03000557102">Call Us</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  // Nav shrink
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.style.padding = window.scrollY > 60 ? '12px 60px' : '22px 60px';
+  });
+
+  // Mobile menu toggle
+  let menuOpen = false;
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    const cta = document.querySelector('.nav-cta');
+    menuOpen = !menuOpen;
+    if (menuOpen) {
+      links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:60px;left:0;right:0;background:#1A1A1A;padding:32px 24px;gap:24px;border-bottom:1px solid rgba(255,255,255,0.08);z-index:99;';
+      cta.style.display = 'block';
+    } else {
+      links.style.cssText = '';
+      cta.style.display = '';
+    }
+  }
+</script>
+</body>
+</html>
